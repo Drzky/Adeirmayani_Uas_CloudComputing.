@@ -72,11 +72,7 @@ class AuthController extends Controller
             'position' => [
                 'required',
                 Rule::in([
-                    'Petugas Pengangkutan Sampah',
-                    'Petugas Pemilahan Sampah',
-                    'Petugas Pengolahan dan Daur Ulang',
-                    'Petugas Pencatatan dan Pendataan Sampah',
-                    'Petugas Operasional Lapangan',
+                    'Petugas Sampah',
                 ]),
             ],
             'experience' => ['nullable', 'string', 'max:2000'],

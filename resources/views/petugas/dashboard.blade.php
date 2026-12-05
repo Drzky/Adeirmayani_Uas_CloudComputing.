@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Dasbor Petugas')
@@ -70,326 +69,157 @@
 @endphp
 
 <style>
-.petugas-dashboard {
-    color: #25213F;
-    font-family: 'DM Sans', sans-serif;
+/* =========================================================
+   SIPEKA PETUGAS — EXTRA WOW 3D CUTE MOTION
+   CSS only: query, route, markup, and Laravel logic preserved.
+========================================================= */
+.petugas-dashboard{
+    --ink:#343052;--muted:#8985A4;--purple:#8067F5;--mint:#43D9BB;
+    --pink:#FF83B8;--blue:#69B9FF;--yellow:#FFC96E;
+    color:var(--ink);font-family:'DM Sans',sans-serif;position:relative;
+    isolation:isolate;padding:8px 3px 30px;perspective:1400px;
+    background:
+      radial-gradient(ellipse at 4% 8%,rgba(255,188,220,.25),transparent 28%),
+      radial-gradient(ellipse at 95% 20%,rgba(145,201,255,.25),transparent 30%),
+      radial-gradient(ellipse at 50% 95%,rgba(170,151,255,.20),transparent 34%);
 }
-
-.petugas-dashboard .pd-muted {
-    color: #918BA7;
+.petugas-dashboard:before,.petugas-dashboard:after{
+    content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+    filter:blur(.3px);mix-blend-mode:multiply;
 }
-
-.petugas-dashboard .pd-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
+.petugas-dashboard:before{
+    width:150px;height:150px;top:3%;right:3%;
+    background:radial-gradient(circle at 28% 25%,#fff 0 4%,#FFD5EB 8%,#FF9DCE 42%,#D977B8 75%);
+    opacity:.42;animation:pd-orbit 8s ease-in-out infinite,pd-spin 18s linear infinite;
 }
-
-.petugas-dashboard .pd-welcome {
-    background: linear-gradient(115deg, #19152F, #403174 68%, #7657F6);
-    border-radius: 21px;
-    padding: 27px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 22px;
+.petugas-dashboard:after{
+    width:105px;height:105px;left:1%;bottom:10%;
+    background:radial-gradient(circle at 30% 25%,#fff 0 5%,#C7F8EC 8%,#70E4CE 45%,#6BB8E9 75%);
+    opacity:.38;animation:pd-orbit 6s ease-in-out infinite reverse,pd-spin 22s linear infinite reverse;
 }
+.petugas-dashboard .pd-muted{color:var(--muted)}
+.petugas-dashboard .pd-title,.petugas-dashboard .pd-section-title{font-family:'Space Grotesk',sans-serif;font-weight:800}
+.petugas-dashboard .pd-section-title{font-size:15px;color:#393452;letter-spacing:-.25px}
 
-.petugas-dashboard .pd-welcome::before {
-    content: '';
-    position: absolute;
-    width: 230px;
-    height: 230px;
-    border: 30px solid rgba(255,255,255,.06);
-    border-radius: 50%;
-    right: -60px;
-    top: -120px;
+/* Banner: bob, pulse, shine, rotating halo */
+.petugas-dashboard .pd-welcome{
+    background:linear-gradient(125deg,#6751D8 0%,#8871F7 38%,#6DCFE0 72%,#FF91C4 115%);
+    background-size:220% 220%;border:1px solid rgba(255,255,255,.65);border-radius:30px;
+    padding:32px;color:#fff;position:relative;overflow:hidden;margin-bottom:27px;isolation:isolate;
+    box-shadow:0 12px 0 rgba(107,86,205,.13),0 27px 50px rgba(104,83,208,.24),inset 0 2px 0 rgba(255,255,255,.45);
+    transform-style:preserve-3d;animation:pd-banner-bounce 4.2s ease-in-out infinite,pd-gradient 9s ease infinite;
 }
-
-.petugas-dashboard .pd-welcome::after {
-    content: '';
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    background: rgba(54,220,192,.12);
-    border-radius: 50%;
-    right: 150px;
-    bottom: -100px;
+.petugas-dashboard .pd-welcome:before{
+    content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:-55px;top:-125px;
+    border:25px solid rgba(255,255,255,.2);box-shadow:0 0 0 18px rgba(255,255,255,.07),0 0 0 42px rgba(255,255,255,.045);
+    animation:pd-ring 12s linear infinite,pd-halo 4s ease-in-out infinite;
 }
-
-.petugas-dashboard .pd-welcome-content {
-    position: relative;
-    z-index: 1;
+.petugas-dashboard .pd-welcome:after{
+    content:"✦  ✧  ✨  •  ✦";white-space:pre;position:absolute;right:7%;bottom:8%;
+    font-size:32px;letter-spacing:11px;color:rgba(255,255,255,.42);
+    text-shadow:0 7px 22px rgba(255,255,255,.35);animation:pd-sparkle 2.7s ease-in-out infinite;
 }
-
-.petugas-dashboard .pd-eyebrow {
-    color: #B9A5FF;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
+.petugas-dashboard .pd-welcome-content{position:relative;z-index:1;transform:translateZ(35px)}
+.petugas-dashboard .pd-eyebrow{color:#E7DDFF;font-size:10px;font-weight:900;letter-spacing:2px;animation:pd-text-glow 3s ease-in-out infinite}
+.petugas-dashboard .pd-welcome h2{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:900;margin:13px 0 8px;text-shadow:0 5px 15px rgba(48,35,119,.28);animation:pd-title-pop 5s ease-in-out infinite}
+.petugas-dashboard .pd-welcome p{color:#F1EDFF;font-size:12px;max-width:530px;line-height:1.8;margin:0}
+.petugas-dashboard .pd-date{
+    background:linear-gradient(145deg,rgba(255,255,255,.31),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);
+    border-radius:19px;padding:15px 18px;min-width:150px;box-shadow:0 10px 23px rgba(51,38,126,.2),inset 0 1px 0 rgba(255,255,255,.5);
+    backdrop-filter:blur(12px);animation:pd-date-bob 3s ease-in-out infinite;transform:translateZ(45px);
 }
+.petugas-dashboard .pd-date small{display:block;color:#E6DCFF;font-size:9px;letter-spacing:1.3px}
+.petugas-dashboard .pd-date strong{display:block;margin-top:5px;font-size:13px}
 
-.petugas-dashboard .pd-welcome h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 25px;
-    font-weight: 700;
-    margin: 13px 0 8px;
+/* Stat cards: staggered float, rocking and pop */
+.petugas-dashboard .pd-stat{
+    background:linear-gradient(150deg,#fff 0%,#FFFAFF 55%,#F3F7FF 100%);border:1px solid rgba(220,215,249,.85);
+    border-radius:23px;padding:20px;height:100%;position:relative;overflow:hidden;transform-style:preserve-3d;
+    box-shadow:0 8px 0 #E9E4FA,0 16px 28px rgba(81,67,148,.11),inset 0 1px 0 #fff;
+    animation:pd-card-dance 4.7s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
 }
-
-.petugas-dashboard .pd-welcome p {
-    color: #D9D2F0;
-    font-size: 12px;
-    max-width: 530px;
-    line-height: 1.7;
-    margin: 0;
+.petugas-dashboard .pd-stat:before{
+    content:"✧";position:absolute;right:17px;top:10px;font-size:22px;color:#DCD3FF;
+    animation:pd-star-twinkle 2s ease-in-out infinite;
 }
-
-.petugas-dashboard .pd-date {
-    background: rgba(255,255,255,.11);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 12px;
-    padding: 12px 15px;
-    min-width: 150px;
+.petugas-dashboard .pd-stat:after{
+    content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-30px;bottom:-40px;
+    background:linear-gradient(135deg,rgba(255,184,220,.3),rgba(133,190,255,.22));animation:pd-orbit 5s ease-in-out infinite;
 }
-
-.petugas-dashboard .pd-date small {
-    display: block;
-    color: #C5BCE8;
-    font-size: 9px;
-    letter-spacing: 1px;
+.petugas-dashboard .pd-stat:nth-child(1){animation-delay:-.5s}
+.petugas-dashboard .pd-stat:nth-child(2){animation-delay:-1.6s}
+.petugas-dashboard .pd-stat:nth-child(3){animation-delay:-2.7s}
+.petugas-dashboard .pd-stat:nth-child(4){animation-delay:-.9s}
+.petugas-dashboard .pd-stat:hover{transform:translateY(-13px) rotateX(8deg) rotateY(-7deg) scale(1.045);box-shadow:0 12px 0 #E4DEF8,0 28px 42px rgba(81,67,148,.23)}
+.petugas-dashboard .pd-stat-icon{
+    width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:20px;
+    box-shadow:0 6px 0 rgba(70,55,130,.1),inset 0 1px 0 rgba(255,255,255,.7);
+    transform:translateZ(30px);animation:pd-icon-rock 2.8s ease-in-out infinite;
 }
+.petugas-dashboard .pd-stat-label{color:#85809F;font-size:10px;font-weight:800;margin-top:16px;letter-spacing:.7px}
+.petugas-dashboard .pd-stat-value{font:900 29px 'Space Grotesk';color:#373151;margin-top:5px;position:relative;z-index:1;text-shadow:0 2px 0 #fff;animation:pd-number-bounce 3s ease-in-out infinite}
+.petugas-dashboard .pd-stat-note{font-size:10px;color:#9B96B0;margin-top:4px;position:relative;z-index:1}
 
-.petugas-dashboard .pd-date strong {
-    display: block;
-    margin-top: 5px;
-    font-size: 13px;
+/* Panels gently tilt and breathe */
+.petugas-dashboard .pd-panel{
+    background:linear-gradient(145deg,#fff 0%,#FFFAFF 60%,#F7F9FF 100%);border:1px solid rgba(222,218,247,.9);
+    border-radius:23px;padding:22px;height:100%;box-shadow:0 8px 0 #EAE5F8,0 17px 30px rgba(79,65,143,.09),inset 0 1px 0 #fff;
+    transform-style:preserve-3d;animation:pd-panel-bob 6s ease-in-out infinite;
 }
+.petugas-dashboard .pd-task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px dashed #E9E4F5}
+.petugas-dashboard .pd-task:last-child{border-bottom:0}
+.petugas-dashboard .pd-task-icon{width:43px;height:43px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 0 rgba(80,65,145,.09);animation:pd-icon-hop 3.2s ease-in-out infinite}
+.petugas-dashboard .pd-task-info{flex:1;min-width:0}
+.petugas-dashboard .pd-task-info strong{font-size:11px;display:block;color:#39334F}
+.petugas-dashboard .pd-task-info small{font-size:10px;color:#9993A9}
+.petugas-dashboard .pd-task-number{font:900 20px 'Space Grotesk';color:#39334F;animation:pd-number-bounce 2.8s ease-in-out infinite}
+.petugas-dashboard .pd-progress{height:12px;background:#EEEAF9;border-radius:20px;overflow:hidden;margin-top:12px;box-shadow:inset 0 2px 4px rgba(65,50,120,.1)}
+.petugas-dashboard .pd-progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#8A6DF8,#FF8DC1,#45DDC0,#72BAFF,#8A6DF8);background-size:300% 100%;animation:pd-progress-rainbow 3s linear infinite,pd-progress-pulse 1.8s ease-in-out infinite;box-shadow:0 0 15px rgba(130,106,245,.4)}
 
-.petugas-dashboard .pd-section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: #292342;
-}
+/* Quick links become bouncy toy-like buttons */
+.petugas-dashboard .pd-shortcut{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#fff,#F7F5FF);border:1px solid #E9E3F8;border-radius:19px;padding:16px;color:#39334F;text-decoration:none;height:100%;box-shadow:0 6px 0 #E9E3F6,0 12px 20px rgba(80,65,145,.08);transition:transform .3s,box-shadow .3s,background .3s;animation:pd-shortcut-hop 4.8s ease-in-out infinite}
+.petugas-dashboard .pd-shortcut:nth-child(2n){animation-delay:-1.8s}
+.petugas-dashboard .pd-shortcut:hover{background:linear-gradient(145deg,#FFF0FA,#EEE AFF);border-color:#D6C9FF;color:#7657F6;transform:translateY(-11px) rotate(-2deg) scale(1.04);box-shadow:0 11px 0 #DED5F8,0 23px 30px rgba(80,65,145,.18)}
+.petugas-dashboard .pd-shortcut-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:16px;flex-shrink:0;font-size:19px;box-shadow:0 6px 0 rgba(80,65,145,.1);animation:pd-icon-rock 3s ease-in-out infinite}
+.petugas-dashboard .pd-shortcut strong{display:block;font-size:11px}
+.petugas-dashboard .pd-shortcut small{display:block;color:#9690A7;font-size:9px;margin-top:3px}
 
-.petugas-dashboard .pd-stat {
-    background: white;
-    border: 1px solid #EBE7F5;
-    border-radius: 16px;
-    padding: 18px;
-    height: 100%;
-    transition: .2s;
-}
+/* Table shine and hover */
+.petugas-dashboard .pd-table{width:100%;border-collapse:separate;border-spacing:0}
+.petugas-dashboard .pd-table th{padding:13px;background:linear-gradient(100deg,#F0EDFF,#F0FAFF,#FFF0F8);color:#827B9D;text-align:left;font-size:9px;letter-spacing:.7px;white-space:nowrap}
+.petugas-dashboard .pd-table td{padding:14px 12px;font-size:11px;border-bottom:1px solid #F0EDF7;color:#57516B;white-space:nowrap}
+.petugas-dashboard .pd-table tbody tr{transition:background .25s,transform .25s}
+.petugas-dashboard .pd-table tbody tr:hover{background:#FFF5FC;transform:translateX(5px);box-shadow:inset 4px 0 #FF83B8}
+.petugas-dashboard .pd-table tr:last-child td{border-bottom:0}
+.petugas-dashboard .pd-chip{padding:6px 10px;border-radius:11px;font-size:9px;font-weight:800;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);animation:pd-chip-pulse 2.6s ease-in-out infinite}
+.petugas-dashboard .pd-empty{text-align:center;padding:25px!important;color:#A19BAF!important}
+.petugas-dashboard .pd-action-link{font-size:10px;font-weight:800;color:#8067F5;text-decoration:none;background:#F1EDFF;border-radius:10px;padding:9px 12px;transition:.25s;display:inline-block}
+.petugas-dashboard .pd-action-link:hover{color:#fff;background:linear-gradient(90deg,#8067F5,#BA79EE);transform:translateY(-4px) scale(1.04);box-shadow:0 6px 0 #DED5F8}
+.petugas-dashboard .row.g-3>[class*="col-"]{perspective:1000px}
 
-.petugas-dashboard .pd-stat:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 23px rgba(25,21,47,.07);
-}
-
-.petugas-dashboard .pd-stat-icon {
-    width: 37px;
-    height: 37px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 17px;
-}
-
-.petugas-dashboard .pd-stat-label {
-    color: #918BA7;
-    font-size: 10px;
-    font-weight: 700;
-    margin-top: 15px;
-}
-
-.petugas-dashboard .pd-stat-value {
-    font: 700 26px 'Space Grotesk';
-    color: #292342;
-    margin-top: 5px;
-}
-
-.petugas-dashboard .pd-stat-note {
-    font-size: 10px;
-    color: #A19BAF;
-    margin-top: 4px;
-}
-
-.petugas-dashboard .pd-panel {
-    background: white;
-    border: 1px solid #EBE7F5;
-    border-radius: 17px;
-    padding: 20px;
-    height: 100%;
-}
-
-.petugas-dashboard .pd-task {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 0;
-    border-bottom: 1px solid #F0EDF5;
-}
-
-.petugas-dashboard .pd-task:last-child {
-    border-bottom: 0;
-}
-
-.petugas-dashboard .pd-task-icon {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 16px;
-}
-
-.petugas-dashboard .pd-task-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.petugas-dashboard .pd-task-info strong {
-    font-size: 11px;
-    display: block;
-    color: #39334F;
-}
-
-.petugas-dashboard .pd-task-info small {
-    font-size: 10px;
-    color: #9993A9;
-}
-
-.petugas-dashboard .pd-task-number {
-    font: 700 18px 'Space Grotesk';
-    color: #292342;
-}
-
-.petugas-dashboard .pd-progress {
-    height: 8px;
-    background: #F0EDF6;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 12px;
-}
-
-.petugas-dashboard .pd-progress-fill {
-    height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #7657F6, #36DCC0);
-}
-
-.petugas-dashboard .pd-shortcut {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #F8F7FC;
-    border: 1px solid #EFECF6;
-    border-radius: 13px;
-    padding: 14px;
-    color: #39334F;
-    text-decoration: none;
-    transition: .2s;
-    height: 100%;
-}
-
-.petugas-dashboard .pd-shortcut:hover {
-    background: #F0EBFF;
-    border-color: #D8CCFF;
-    color: #7657F6;
-    transform: translateY(-2px);
-}
-
-.petugas-dashboard .pd-shortcut-icon {
-    width: 39px;
-    height: 39px;
-    display: grid;
-    place-items: center;
-    border-radius: 11px;
-    flex-shrink: 0;
-    font-size: 17px;
-}
-
-.petugas-dashboard .pd-shortcut strong {
-    display: block;
-    font-size: 11px;
-}
-
-.petugas-dashboard .pd-shortcut small {
-    display: block;
-    color: #9690A7;
-    font-size: 9px;
-    margin-top: 3px;
-}
-
-.petugas-dashboard .pd-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.petugas-dashboard .pd-table th {
-    padding: 12px;
-    background: #F8F7FC;
-    color: #938DA5;
-    text-align: left;
-    font-size: 9px;
-    letter-spacing: .6px;
-    white-space: nowrap;
-}
-
-.petugas-dashboard .pd-table td {
-    padding: 13px 12px;
-    font-size: 11px;
-    border-bottom: 1px solid #F0EDF5;
-    color: #57516B;
-    white-space: nowrap;
-}
-
-.petugas-dashboard .pd-table tr:last-child td {
-    border-bottom: 0;
-}
-
-.petugas-dashboard .pd-chip {
-    padding: 5px 9px;
-    border-radius: 7px;
-    font-size: 9px;
-    font-weight: 700;
-    display: inline-block;
-}
-
-.petugas-dashboard .pd-empty {
-    text-align: center;
-    padding: 23px !important;
-    color: #A19BAF !important;
-}
-
-.petugas-dashboard .pd-action-link {
-    font-size: 10px;
-    font-weight: 700;
-    color: #7657F6;
-    text-decoration: none;
-}
-
-.petugas-dashboard .pd-action-link:hover {
-    color: #5036BD;
-}
-
-@media(max-width:768px) {
-    .petugas-dashboard .pd-welcome {
-        padding: 21px;
-    }
-
-    .petugas-dashboard .pd-welcome h2 {
-        font-size: 21px;
-    }
-
-    .petugas-dashboard .pd-stat {
-        padding: 14px;
-    }
-
-    .petugas-dashboard .pd-stat-value {
-        font-size: 22px;
-    }
-}
+/* More noticeable but smooth motion */
+@keyframes pd-banner-bounce{0%,100%{transform:translateY(0) rotateX(0) rotateZ(0)}50%{transform:translateY(-8px) rotateX(2deg) rotateZ(-.35deg)}}
+@keyframes pd-gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes pd-card-dance{0%,100%{transform:translateY(0) rotateZ(0)}25%{transform:translateY(-7px) rotateZ(.45deg)}75%{transform:translateY(-2px) rotateZ(-.35deg)}}
+@keyframes pd-panel-bob{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-4px) rotateX(.7deg)}}
+@keyframes pd-shortcut-hop{0%,100%{transform:translateY(0) rotateZ(0)}45%{transform:translateY(-6px) rotateZ(.7deg)}70%{transform:translateY(-2px) rotateZ(-.5deg)}}
+@keyframes pd-date-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes pd-icon-rock{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-5px) rotate(-10deg) scale(1.07)}65%{transform:translateY(2px) rotate(8deg) scale(.98)}}
+@keyframes pd-icon-hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-7px) rotate(-7deg)}70%{transform:translateY(1px) rotate(5deg)}}
+@keyframes pd-number-bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes pd-progress-rainbow{0%{background-position:0 0}100%{background-position:300% 0}}
+@keyframes pd-progress-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
+@keyframes pd-chip-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes pd-ring{to{transform:rotate(360deg)}}
+@keyframes pd-spin{to{transform:rotate(360deg)}}
+@keyframes pd-orbit{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,20px) scale(1.12)}}
+@keyframes pd-sparkle{0%,100%{opacity:.45;transform:translateY(0) rotate(0) scale(.9)}50%{opacity:1;transform:translateY(-13px) rotate(12deg) scale(1.15)}}
+@keyframes pd-halo{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes pd-star-twinkle{0%,100%{transform:rotate(0) scale(.8);opacity:.55}50%{transform:rotate(90deg) scale(1.25);opacity:1}}
+@keyframes pd-title-pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes pd-text-glow{0%,100%{text-shadow:0 0 0 rgba(255,255,255,0)}50%{text-shadow:0 0 12px rgba(255,255,255,.7)}}
+@media(max-width:768px){.petugas-dashboard .pd-welcome{padding:22px;border-radius:23px}.petugas-dashboard .pd-welcome h2{font-size:22px}.petugas-dashboard .pd-stat{padding:15px;border-radius:19px}.petugas-dashboard .pd-stat-value{font-size:23px}.petugas-dashboard .pd-panel{padding:16px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.petugas-dashboard *,.petugas-dashboard:before,.petugas-dashboard:after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="petugas-dashboard">
@@ -404,7 +234,7 @@
                     </div>
 
                     <h2>
-                        Halo, {{ auth()->user()->name }}! 👋
+                        Halo, {{ auth()->user()->name }}! 
                     </h2>
 
                     <p>
@@ -591,77 +421,7 @@
 
     </div>
 
-    {{-- AKSES CEPAT --}}
-    <div class="mb-4">
-        <div class="pd-section-title mb-1">Akses Cepat</div>
-        <div class="pd-muted mb-3" style="font-size:10px;">
-            Langsung menuju modul pekerjaan.
-        </div>
 
-        <div class="row g-3">
-
-            <div class="col-md-6 col-xl-3">
-                <a href="{{ route('petugas.waste.create') }}" class="pd-shortcut">
-                    <div class="pd-shortcut-icon" style="background:#F0EBFF;color:#7657F6;">
-                        +
-                    </div>
-                    <div>
-                        <strong>Catat Sampah</strong>
-                        <small>Tambah data sampah baru</small>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <a href="{{ route('petugas.waste.index') }}" class="pd-shortcut">
-                    <div class="pd-shortcut-icon" style="background:#E5FBF5;color:#18A88F;">
-                        ▤
-                    </div>
-                    <div>
-                        <strong>Data Sampah</strong>
-                        <small>Lihat catatan sampah</small>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <a href="{{ route('petugas.transport.index') }}" class="pd-shortcut">
-                    <div class="pd-shortcut-icon" style="background:#FFF0F7;color:#DE69A2;">
-                        🚛
-                    </div>
-                    <div>
-                        <strong>Pengangkutan</strong>
-                        <small>Lihat tugas pengangkutan</small>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <a href="{{ route('petugas.pemilahan.index') }}" class="pd-shortcut">
-                    <div class="pd-shortcut-icon" style="background:#FFF5E9;color:#C88A45;">
-                        ⟳
-                    </div>
-                    <div>
-                        <strong>Pemilahan</strong>
-                        <small>Pantau proses pemilahan</small>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <a href="{{ route('petugas.daur-ulang.index') }}" class="pd-shortcut">
-                    <div class="pd-shortcut-icon" style="background:#E5FBF5;color:#18A88F;">
-                        ♻
-                    </div>
-                    <div>
-                        <strong>Daur Ulang</strong>
-                        <small>Pantau proses daur ulang</small>
-                    </div>
-                </a>
-            </div>
-
-        </div>
-    </div>
 
     {{-- RIWAYAT PENCATATAN --}}
     <div class="pd-panel mb-4 p-0 overflow-hidden">
@@ -674,7 +434,7 @@
             </div>
 
             <a href="{{ route('petugas.waste.index') }}" class="pd-action-link">
-                Lihat Semua →
+                Lihat Semua 
             </a>
         </div>
 
@@ -738,7 +498,7 @@
             </div>
 
             <a href="{{ route('petugas.transport.index') }}" class="pd-action-link">
-                Lihat Pengangkutan →
+                Lihat Pengangkutan 
             </a>
         </div>
 

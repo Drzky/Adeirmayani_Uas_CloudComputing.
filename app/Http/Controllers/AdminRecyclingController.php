@@ -10,10 +10,15 @@ use Illuminate\Support\Str;
 
 class AdminRecyclingController extends Controller
 {
+    /**
+     * Halaman daftar daur ulang.
+     */
     public function index(Request $request)
     {
-        $query = WasteRecycling::with(['wasteSorting', 'officer'])
-            ->latest('recycling_date');
+        $query = WasteRecycling::with([
+            'wasteSorting',
+            'officer'
+        ])->latest('recycling_date');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -35,9 +40,13 @@ class AdminRecyclingController extends Controller
         $recyclings = $query->paginate(10)->withQueryString();
 
         $totalRecyclings = WasteRecycling::count();
+
         $totalInputWeight = WasteRecycling::sum('input_weight');
+
         $totalOutputWeight = WasteRecycling::sum('output_weight');
-        $completedRecyclings = WasteRecycling::where('status', 'selesai')->count();
+
+        $completedRecyclings = WasteRecycling::where('status', 'selesai')
+            ->count();
 
         return view('admin.daur-ulang.index', compact(
             'recyclings',
@@ -48,38 +57,105 @@ class AdminRecyclingController extends Controller
         ));
     }
 
-    public function create()
-    {
-        $sortings = WasteSorting::where('status', 'selesai')
-            ->with('wasteRecord')
-            ->latest('sorting_date')
-            ->get();
+    /**
+ * Form tambah daur ulang.
+ * Menampilkan semua data pemilahan yang tersedia
+ * agar pilihan tidak kosong karena filter status.
+ */
+public function create()
+{
+    $sortings = WasteSorting::with([
+        'wasteRecord',
+        'officer'
+    ])
+        ->latest('sorting_date')
+        ->get();
 
-        $officers = User::where('role', 'petugas')
-            ->orderBy('name')
-            ->get();
+    $officers = User::where('role', 'petugas')
+        ->orderBy('name')
+        ->get();
 
-        return view('admin.daur-ulang.create', compact(
-            'sortings',
-            'officers'
-        ));
-    }
+    return view('admin.daur-ulang.create', compact(
+        'sortings',
+        'officers'
+    ));
+}
 
+    /**
+     * Simpan data daur ulang baru.
+     */
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'waste_sorting_id' => ['required', 'exists:waste_sortings,id'],
-            'recycling_date' => ['required', 'date'],
-            'material_name' => ['required', 'string', 'max:255'],
-            'input_weight' => ['required', 'numeric', 'min:0.01'],
-            'output_name' => ['required', 'string', 'max:255'],
-            'output_weight' => ['required', 'numeric', 'min:0'],
-            'status' => ['required', 'in:menunggu,diproses,selesai'],
-            'processed_by' => ['nullable', 'exists:users,id'],
-            'description' => ['nullable', 'string'],
+            'waste_sorting_id' => [
+                'required',
+                'exists:waste_sortings,id'
+            ],
+            'recycling_date' => [
+                'required',
+                'date'
+            ],
+            'material_name' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+            'input_weight' => [
+                'required',
+                'numeric',
+                'min:0.01'
+            ],
+            'output_name' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+            'output_weight' => [
+                'required',
+                'numeric',
+                'min:0'
+            ],
+            'status' => [
+                'required',
+                'in:menunggu,diproses,selesai'
+            ],
+            'processed_by' => [
+                'nullable',
+                'exists:users,id'
+            ],
+            'description' => [
+                'nullable',
+                'string'
+            ],
         ]);
 
-        $validated['recycling_code'] = 'DRU-' . now()->format('Ymd') . '-' . strtoupper(Str::random(5));
+        $sorting = WasteSorting::query()
+            ->where('id', $validated['waste_sorting_id'])
+            ->whereRaw("LOWER(TRIM(status)) = ?", ['selesai'])
+            ->first();
+
+        if (!$sorting) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'waste_sorting_id' =>
+                        'Data pemilahan harus berstatus selesai.'
+                ]);
+        }
+
+        if ($sorting->recyclings()->exists()) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'waste_sorting_id' =>
+                        'Data pemilahan ini sudah digunakan untuk daur ulang.'
+                ]);
+        }
+
+        $validated['recycling_code'] = 'DRU-'
+            . now()->format('Ymd')
+            . '-'
+            . strtoupper(Str::random(5));
 
         WasteRecycling::create($validated);
 
@@ -88,16 +164,31 @@ class AdminRecyclingController extends Controller
             ->with('success', 'Data daur ulang berhasil ditambahkan.');
     }
 
+    /**
+     * Detail daur ulang.
+     */
     public function show(WasteRecycling $wasteRecycling)
     {
-        $wasteRecycling->load(['wasteSorting.wasteRecord', 'officer']);
+        $wasteRecycling->load([
+            'wasteSorting.wasteRecord',
+            'officer'
+        ]);
 
-        return view('admin.daur-ulang.show', compact('wasteRecycling'));
+        return view(
+            'admin.daur-ulang.show',
+            compact('wasteRecycling')
+        );
     }
 
+    /**
+     * Form edit daur ulang.
+     */
     public function edit(WasteRecycling $wasteRecycling)
     {
-        $sortings = WasteSorting::with('wasteRecord')
+        $sortings = WasteSorting::with([
+            'wasteRecord',
+            'officer'
+        ])
             ->latest('sorting_date')
             ->get();
 
@@ -112,18 +203,54 @@ class AdminRecyclingController extends Controller
         ));
     }
 
-    public function update(Request $request, WasteRecycling $wasteRecycling)
-    {
+    /**
+     * Perbarui data daur ulang.
+     */
+    public function update(
+        Request $request,
+        WasteRecycling $wasteRecycling
+    ) {
         $validated = $request->validate([
-            'waste_sorting_id' => ['required', 'exists:waste_sortings,id'],
-            'recycling_date' => ['required', 'date'],
-            'material_name' => ['required', 'string', 'max:255'],
-            'input_weight' => ['required', 'numeric', 'min:0.01'],
-            'output_name' => ['required', 'string', 'max:255'],
-            'output_weight' => ['required', 'numeric', 'min:0'],
-            'status' => ['required', 'in:menunggu,diproses,selesai'],
-            'processed_by' => ['nullable', 'exists:users,id'],
-            'description' => ['nullable', 'string'],
+            'waste_sorting_id' => [
+                'required',
+                'exists:waste_sortings,id'
+            ],
+            'recycling_date' => [
+                'required',
+                'date'
+            ],
+            'material_name' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+            'input_weight' => [
+                'required',
+                'numeric',
+                'min:0.01'
+            ],
+            'output_name' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+            'output_weight' => [
+                'required',
+                'numeric',
+                'min:0'
+            ],
+            'status' => [
+                'required',
+                'in:menunggu,diproses,selesai'
+            ],
+            'processed_by' => [
+                'nullable',
+                'exists:users,id'
+            ],
+            'description' => [
+                'nullable',
+                'string'
+            ],
         ]);
 
         $wasteRecycling->update($validated);
@@ -133,6 +260,9 @@ class AdminRecyclingController extends Controller
             ->with('success', 'Data daur ulang berhasil diperbarui.');
     }
 
+    /**
+     * Hapus data daur ulang.
+     */
     public function destroy(WasteRecycling $wasteRecycling)
     {
         $wasteRecycling->delete();

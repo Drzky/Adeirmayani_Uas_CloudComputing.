@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Detail Pengangkutan')
@@ -18,43 +17,144 @@
 @endphp
 
 <style>
+/* ========================================
+   SIPEKA GALAXY LIGHT 3D
+======================================== */
+
 .transport-detail {
+    position: relative;
+    isolation: isolate;
+    perspective: 1200px;
     display: grid;
-    gap: 20px;
+    gap: 22px;
+    padding: 12px;
     color: #211B38;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 5% 5%, rgba(167,139,250,.15), transparent 35%),
+        radial-gradient(circle at 95% 80%, rgba(56,189,248,.12), transparent 35%);
+    border-radius: 24px;
 }
 
+/* Planet dekorasi */
+.transport-detail::before {
+    content: "";
+    position: absolute;
+    top: 80px;
+    right: 25px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #D9C8FF,
+        #8B5CF6 45%,
+        #4338CA 75%,
+        #21145C
+    );
+    box-shadow:
+        0 0 30px rgba(139,92,246,.4),
+        inset -15px -15px 30px rgba(20,10,60,.5);
+    animation: galaxyFloat 7s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Orb biru */
+.transport-detail::after {
+    content: "";
+    position: absolute;
+    bottom: 100px;
+    left: 20px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #BAF4FF,
+        #38BDF8 45%,
+        #2563EB 80%
+    );
+    box-shadow:
+        0 0 35px rgba(56,189,248,.35),
+        inset -10px -10px 20px rgba(15,50,120,.4);
+    animation: galaxyFloat 9s ease-in-out infinite reverse;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Tombol kembali */
 .transport-back {
+    width: fit-content;
     color: #7657F6;
     text-decoration: none;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    padding: 10px 15px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(196,181,253,.4);
+    border-radius: 12px;
+    transition: .3s ease;
 }
 
+.transport-back:hover {
+    transform: translateX(-4px);
+    color: #4F35C7;
+    box-shadow: 0 8px 20px rgba(124,92,246,.1);
+}
+
+/* Header utama */
 .transport-hero {
-    background: linear-gradient(120deg, #19152F, #40316D, #7657F6);
+    position: relative;
+    overflow: hidden;
     color: white;
-    padding: 25px;
-    border-radius: 18px;
+    padding: 30px;
+    border-radius: 22px;
+    border: 1px solid rgba(196,181,253,.3);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(96,165,250,.4), transparent 35%),
+        linear-gradient(135deg, #17132D, #40316D 55%, #7657F6);
+    box-shadow:
+        0 20px 45px rgba(66,45,130,.25),
+        inset 0 1px 0 rgba(255,255,255,.15);
+    transform-style: preserve-3d;
+}
+
+.transport-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    bottom: -120px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow:
+        0 0 0 20px rgba(255,255,255,.04),
+        0 0 0 40px rgba(255,255,255,.03),
+        0 0 0 60px rgba(255,255,255,.02);
+    pointer-events: none;
 }
 
 .transport-hero small {
     color: #C7B9FF;
     font-size: 10px;
     letter-spacing: 1.5px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .transport-hero h2 {
-    font-size: 23px;
-    margin: 10px 0;
-    font-weight: 800;
+    font-size: 26px;
+    margin: 12px 0;
+    font-weight: 900;
+    letter-spacing: -.5px;
 }
 
 .transport-hero p {
     color: #E2DCF8;
     font-size: 12px;
     margin: 0;
+    line-height: 1.7;
 }
 
 .transport-hero-meta {
@@ -62,19 +162,23 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 17px;
+    margin-top: 20px;
 }
 
 .transport-code {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.15);
 }
 
 .transport-badge {
-    padding: 6px 11px;
+    padding: 7px 12px;
     border-radius: 20px;
     font-size: 9px;
-    font-weight: 800;
+    font-weight: 900;
     background: #EAE5FF;
     color: #6242D9;
 }
@@ -84,99 +188,171 @@
     color: #16866D;
 }
 
+/* Layout */
 .transport-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 17px;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
     align-items: start;
 }
 
 .transport-main,
 .transport-side {
     display: grid;
-    gap: 16px;
+    gap: 18px;
 }
 
+/* Kartu glass 3D */
 .transport-card {
-    background: white;
-    border: 1px solid #EBE7F5;
-    border-radius: 15px;
-    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(196,181,253,.45);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow:
+        0 10px 25px rgba(80,60,140,.08),
+        0 2px 5px rgba(80,60,140,.04),
+        inset 0 1px 0 rgba(255,255,255,.9);
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.transport-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.55),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+    pointer-events: none;
+}
+
+.transport-card:hover::before {
+    left: 140%;
+}
+
+.transport-card:hover {
+    transform: translateY(-6px) rotateX(1deg);
+    border-color: rgba(139,92,246,.4);
+    box-shadow:
+        0 20px 40px rgba(91,65,180,.14),
+        0 8px 15px rgba(56,189,248,.08);
 }
 
 .transport-card h3 {
     font-size: 14px;
-    font-weight: 800;
-    margin: 0 0 17px;
+    font-weight: 900;
+    margin: 0 0 18px;
+    color: #30264F;
 }
 
+/* Rute */
 .transport-route {
     display: grid;
-    grid-template-columns: 1fr 55px 1fr;
+    grid-template-columns: minmax(0,1fr) 55px minmax(0,1fr);
     align-items: center;
     gap: 10px;
-    background: #F8F6FF;
+    background: linear-gradient(
+        135deg,
+        rgba(237,233,254,.9),
+        rgba(224,242,254,.8)
+    );
+    border: 1px solid rgba(196,181,253,.35);
     padding: 20px;
-    border-radius: 12px;
+    border-radius: 15px;
+    box-shadow: inset 0 1px 0 white;
 }
 
 .transport-route small {
     display: block;
     color: #9993AD;
     font-size: 9px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 9px;
 }
 
 .transport-route strong {
     font-size: 13px;
     overflow-wrap: anywhere;
+    color: #30264F;
 }
 
 .transport-route-arrow {
     text-align: center;
     font-size: 22px;
     color: #7657F6;
+    filter: drop-shadow(0 0 8px rgba(139,92,246,.35));
+    animation: routePulse 2s ease-in-out infinite;
 }
 
+/* Informasi */
 .transport-info-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    gap: 12px;
 }
 
 .transport-info {
-    padding: 13px;
-    border: 1px solid #F0EDF5;
-    background: #FAF9FC;
-    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid rgba(196,181,253,.25);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.95),
+        rgba(245,243,255,.85)
+    );
+    border-radius: 13px;
+    transition: .3s ease;
+}
+
+.transport-info:hover {
+    transform: translateY(-3px);
+    background: white;
+    box-shadow: 0 8px 20px rgba(124,92,246,.1);
 }
 
 .transport-info small {
     display: block;
     color: #9993AD;
     font-size: 9px;
-    margin-bottom: 7px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 
 .transport-info strong {
     font-size: 11px;
+    color: #30264F;
     overflow-wrap: anywhere;
 }
 
+/* Catatan */
 .transport-note {
-    background: #FAF9FC;
-    border-radius: 10px;
-    padding: 13px;
+    background: linear-gradient(135deg, #FAF9FC, #F1EEFF);
+    border: 1px solid #EBE7F5;
+    border-radius: 13px;
+    padding: 15px;
     color: #77718E;
     font-size: 11px;
     line-height: 1.8;
 }
 
+/* Timeline */
 .transport-step {
     display: flex;
-    gap: 12px;
-    padding-bottom: 22px;
+    gap: 13px;
+    padding-bottom: 24px;
     position: relative;
 }
 
@@ -187,10 +363,10 @@
 .transport-step:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 13px;
-    top: 29px;
+    left: 14px;
+    top: 31px;
     bottom: 0;
-    border-left: 2px solid #EAE6F4;
+    border-left: 2px dashed #EAE6F4;
 }
 
 .transport-step.done:not(:last-child)::after {
@@ -198,72 +374,109 @@
 }
 
 .transport-step-icon {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #F0EBFF;
+    background: linear-gradient(135deg, #F0EBFF, #DCEBFF);
     color: #7657F6;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 900;
     position: relative;
     z-index: 1;
+    box-shadow: 0 4px 10px rgba(124,92,246,.1);
 }
 
 .transport-step.done .transport-step-icon {
-    background: #DDF8F0;
+    background: linear-gradient(135deg, #DDF8F0, #B8F3E3);
     color: #16866D;
+    box-shadow: 0 4px 10px rgba(22,134,109,.12);
 }
 
 .transport-step strong {
     display: block;
     font-size: 11px;
-    margin-top: 4px;
+    margin-top: 5px;
+    color: #30264F;
 }
 
 .transport-step small {
     display: block;
     color: #9993AD;
     font-size: 9px;
-    margin-top: 5px;
+    margin-top: 6px;
+    line-height: 1.6;
 }
 
+/* Panel aksi */
 .transport-action {
-    background: #F5F3FC;
-    border: 1px solid #E8E2FA;
-    padding: 17px;
-    border-radius: 15px;
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        rgba(245,243,255,.95),
+        rgba(224,242,254,.85)
+    );
+    border: 1px solid rgba(196,181,253,.4);
+    padding: 19px;
+    border-radius: 18px;
+    box-shadow:
+        0 12px 25px rgba(91,65,180,.08),
+        inset 0 1px 0 white;
+    backdrop-filter: blur(12px);
+    transition: transform .3s ease;
+}
+
+.transport-action:hover {
+    transform: translateY(-3px);
 }
 
 .transport-action h3 {
     font-size: 13px;
-    margin: 0 0 9px;
-    font-weight: 800;
+    margin: 0 0 12px;
+    font-weight: 900;
+    color: #30264F;
 }
 
 .transport-action p {
     color: #77718E;
     font-size: 10px;
-    line-height: 1.7;
-    margin: 0 0 13px;
+    line-height: 1.8;
+    margin: 0 0 14px;
 }
 
+/* Tombol 3D */
 .transport-button {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     border: none;
-    border-radius: 9px;
-    padding: 12px;
-    background: #7657F6;
+    border-radius: 11px;
+    padding: 13px;
+    background: linear-gradient(135deg, #8B5CF6, #6366F1, #3B82F6);
     color: white;
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     cursor: pointer;
+    box-shadow:
+        0 5px 0 #4934A8,
+        0 10px 20px rgba(99,102,241,.22);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .transport-button:hover {
-    background: #6242D9;
+    transform: translateY(-2px);
+    box-shadow:
+        0 7px 0 #4934A8,
+        0 15px 25px rgba(99,102,241,.28);
+}
+
+.transport-button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #4934A8,
+        0 4px 10px rgba(99,102,241,.2);
 }
 
 .transport-button:disabled {
@@ -272,55 +485,84 @@
 }
 
 .transport-button.stop {
-    background: #D64B65;
+    background: linear-gradient(135deg, #EF476F, #D64B65);
+    box-shadow:
+        0 5px 0 #A52E49,
+        0 10px 20px rgba(214,75,101,.2);
 }
 
 .transport-button.stop:hover {
-    background: #BD3853;
+    background: linear-gradient(135deg, #D64B65, #BD3853);
 }
 
 .transport-button + .transport-button {
-    margin-top: 9px;
+    margin-top: 10px;
 }
 
+/* Alert */
 .transport-alert {
-    border-radius: 9px;
-    padding: 11px;
+    border-radius: 11px;
+    padding: 12px;
     font-size: 10px;
-    line-height: 1.6;
-    margin-bottom: 12px;
-    background: #EAE5FF;
+    line-height: 1.7;
+    margin-bottom: 13px;
+    background: linear-gradient(135deg, #EAE5FF, #E0ECFF);
     color: #6242D9;
+    border: 1px solid rgba(196,181,253,.3);
 }
 
 .transport-alert.success {
-    background: #DDF8F0;
+    background: linear-gradient(135deg, #DDF8F0, #C9F5E9);
     color: #16866D;
 }
 
 .transport-alert.error {
-    background: #FFE9ED;
+    background: linear-gradient(135deg, #FFE9ED, #FFF1F3);
     color: #D64B65;
 }
 
 .transport-finished {
-    background: #DDF8F0;
+    background: linear-gradient(135deg, #DDF8F0, #C9F5E9);
     color: #16866D;
-    padding: 13px;
-    border-radius: 10px;
+    padding: 14px;
+    border-radius: 12px;
     font-size: 10px;
     line-height: 1.7;
-    font-weight: 700;
+    font-weight: 800;
+    border: 1px solid rgba(22,134,109,.12);
 }
 
 .transport-flash {
-    padding: 12px 15px;
-    border-radius: 10px;
-    background: #DDF8F0;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #DDF8F0, #C9F5E9);
     color: #16866D;
     font-size: 11px;
+    border: 1px solid rgba(22,134,109,.12);
 }
 
+/* Animasi */
+@keyframes galaxyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+@keyframes routePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: .7;
+    }
+}
+
+/* Tablet */
 @media(max-width: 850px) {
     .transport-layout {
         grid-template-columns: 1fr;
@@ -331,7 +573,36 @@
     }
 }
 
+/* Mobile */
 @media(max-width: 520px) {
+    .transport-detail {
+        padding: 5px;
+        gap: 15px;
+    }
+
+    .transport-detail::before {
+        width: 60px;
+        height: 60px;
+        right: 10px;
+    }
+
+    .transport-detail::after {
+        width: 40px;
+        height: 40px;
+    }
+
+    .transport-hero {
+        padding: 22px;
+    }
+
+    .transport-hero h2 {
+        font-size: 20px;
+    }
+
+    .transport-card {
+        padding: 16px;
+    }
+
     .transport-side {
         grid-template-columns: 1fr;
     }
@@ -350,8 +621,26 @@
         grid-template-columns: 1fr;
     }
 
-    .transport-hero h2 {
-        font-size: 19px;
+    .transport-card:hover,
+    .transport-action:hover,
+    .transport-info:hover {
+        transform: none;
+    }
+}
+
+/* Reduce motion */
+@media(prefers-reduced-motion: reduce) {
+    .transport-detail::before,
+    .transport-detail::after,
+    .transport-route-arrow {
+        animation: none;
+    }
+
+    .transport-card,
+    .transport-button,
+    .transport-action,
+    .transport-info {
+        transition: none;
     }
 }
 </style>
@@ -427,7 +716,7 @@
 
             </section>
 
-            {{-- INFORMASI PERJALANAN --}}
+            {{-- INFORMASI OPERASIONAL --}}
             <section class="transport-card">
 
                 <h3>Informasi Operasional</h3>
@@ -844,10 +1133,6 @@ document.addEventListener('DOMContentLoaded', function () {
             async function (position) {
 
                 try {
-
-                    // Mengaktifkan tracking pada server.
-                    // Jika tracking sudah aktif, server perlu mengizinkan
-                    // permintaan ini agar perangkat dapat melanjutkan tracking.
 
                     await sendRequest(startUrl);
 

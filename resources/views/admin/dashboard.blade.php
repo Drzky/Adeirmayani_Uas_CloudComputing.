@@ -6,18 +6,16 @@
 @section('content')
 
 @php
-    // DATA PENGGUNA
     $totalPengguna = \App\Models\User::whereIn('role', ['admin', 'petugas'])->count();
+
     $totalPetugas = \App\Models\User::where('role', 'petugas')
         ->where('application_status', 'approved')
         ->count();
 
-    // PENDAFTARAN PETUGAS YANG MENUNGGU VERIFIKASI
     $pendingApplicants = \App\Models\User::where('role', 'petugas')
         ->where('application_status', 'pending')
         ->count();
 
-    // DATA SAMPAH
     $totalRecords = \App\Models\WasteRecord::count();
 
     $totalWeight = \App\Models\WasteRecord::where('unit', 'kg')
@@ -27,7 +25,6 @@
     $processing = \App\Models\WasteRecord::where('status', 'diproses')->count();
     $done = \App\Models\WasteRecord::where('status', 'selesai')->count();
 
-    // DATA PENGANGKUTAN
     $totalTransport = \App\Models\WasteTransport::count();
 
     $transportScheduled = \App\Models\WasteTransport::where('status', 'dijadwalkan')->count();
@@ -36,13 +33,11 @@
 
     $transportWeight = \App\Models\WasteTransport::sum('weight');
 
-    // AKTIVITAS TERBARU
     $recent = \App\Models\WasteRecord::with('recorder')
         ->latest()
         ->take(5)
         ->get();
 
-    // PERSENTASE STATUS
     $wasteTotal = max($totalRecords, 1);
     $transportTotal = max($totalTransport, 1);
 
@@ -56,50 +51,119 @@
 @endphp
 
 <style>
+/* =========================================================
+   SIPEKA ADMIN — CUTE GALAXY DREAMLAND
+   Pastel cosmic, floating planets, orbit, sparkle, glass UI
+   ========================================================= */
+
 .admin-command {
     display: grid;
-    gap: 22px;
-    color: #19152F;
+    gap: 25px;
+    position: relative;
+    isolation: isolate;
+    padding: 10px;
+    border-radius: 30px;
+    overflow: hidden;
+    color: #51466F;
     font-family: 'DM Sans', sans-serif;
+
+    background:
+        radial-gradient(ellipse at 8% 4%, rgba(255,201,232,.65), transparent 28%),
+        radial-gradient(ellipse at 90% 12%, rgba(174,229,255,.7), transparent 30%),
+        radial-gradient(ellipse at 75% 80%, rgba(216,200,255,.55), transparent 30%),
+        radial-gradient(ellipse at 20% 70%, rgba(255,224,203,.4), transparent 25%),
+        linear-gradient(145deg,#FFF9FF,#F4F7FF 45%,#FFF7FB);
 }
 
 .admin-command * {
     box-sizing: border-box;
 }
 
-/* WELCOME SECTION */
+.admin-command::before {
+    content: "✦     ✧       ·      ✦      ·       ✧      ✦";
+    position: absolute;
+    top: 15px;
+    left: 3%;
+    right: 3%;
+    font-size: 18px;
+    letter-spacing: 18px;
+    color: #BBA9E9;
+    opacity: .6;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: galaxyTwinkle 4s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+.admin-command::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: 380px;
+    right: -100px;
+    border-radius: 50%;
+    border: 1px dashed rgba(177,153,237,.45);
+    box-shadow:
+        0 0 0 22px rgba(221,207,255,.12),
+        0 0 0 48px rgba(255,205,231,.10);
+    animation: orbitSpin 25s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HERO GALAXY */
 .command-welcome {
-    background: linear-gradient(115deg, #19152F 0%, #302557 58%, #7657F6 100%);
-    border-radius: 22px;
-    padding: 30px;
-    color: white;
+    background:
+        radial-gradient(circle at 78% 25%,rgba(255,255,255,.95) 0 2px,transparent 3px),
+        radial-gradient(circle at 65% 72%,rgba(255,255,255,.85) 0 2px,transparent 3px),
+        radial-gradient(circle at 91% 38%,rgba(255,255,255,.9) 0 1.5px,transparent 3px),
+        radial-gradient(circle at 55% 18%,rgba(255,255,255,.7) 0 1px,transparent 3px),
+        linear-gradient(120deg,#BDEBFF 0%,#CFC7FF 40%,#FFCDEB 75%,#FFE1CB 100%);
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    padding: 35px;
+    color: #51466F;
     position: relative;
     overflow: hidden;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    min-height: 180px;
+    min-height: 230px;
+
+    box-shadow:
+        0 16px 45px rgba(172,155,226,.2),
+        inset 0 1px 0 rgba(255,255,255,.9);
+
+    animation: welcomeFloat 6s ease-in-out infinite;
 }
 
 .command-welcome::before {
     content: "";
     position: absolute;
-    width: 270px;
-    height: 270px;
-    border: 1px solid rgba(255,255,255,.12);
+    width: 200px;
+    height: 200px;
+    right: 110px;
+    top: -75px;
+    border: 2px solid rgba(255,255,255,.65);
     border-radius: 50%;
-    right: 70px;
-    top: -140px;
+    box-shadow:
+        0 0 0 15px rgba(255,255,255,.1),
+        0 0 0 30px rgba(255,255,255,.08);
+    animation: orbitSpin 22s linear infinite;
 }
 
 .command-welcome::after {
-    content: "♻";
+    content: "🪐";
     position: absolute;
-    right: 35px;
-    bottom: -48px;
-    font-size: 155px;
-    color: rgba(255,255,255,.07);
+    right: 25px;
+    bottom: -20px;
+    font-size: 125px;
+    opacity: .9;
+    filter: drop-shadow(0 12px 18px rgba(141,122,206,.25));
+    animation: planetBob 5s ease-in-out infinite;
 }
 
 .welcome-content {
@@ -111,113 +175,141 @@
 .welcome-label {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    color: #B9A5FF;
+    gap: 8px;
+    color: #7464A7;
+    background: rgba(255,255,255,.48);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 30px;
+    padding: 9px 14px;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.7px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
+    box-shadow: 0 5px 16px rgba(161,140,213,.12);
 }
 
 .welcome-content h1 {
-    font: 700 27px 'Space Grotesk', sans-serif;
-    margin: 13px 0 8px;
+    font: 700 32px 'Space Grotesk', sans-serif;
+    margin: 16px 0 10px;
+    color: #51466F;
+    text-shadow: 0 2px 0 rgba(255,255,255,.65);
 }
 
 .welcome-content p {
     font-size: 12px;
     line-height: 1.8;
-    color: #E6E0FA;
+    color: #665B86;
     margin: 0;
 }
 
 .welcome-date {
     margin-top: 18px;
     font-size: 10px;
-    color: #D2C8F8;
+    color: #665B86;
 }
 
 .welcome-side {
     position: relative;
     z-index: 2;
-    min-width: 155px;
-    padding: 16px;
-    border: 1px solid rgba(255,255,255,.18);
-    background: rgba(255,255,255,.10);
-    backdrop-filter: blur(10px);
-    border-radius: 15px;
+    min-width: 165px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.78);
+    background: rgba(255,255,255,.48);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    color: #51466F;
+    box-shadow:
+        0 12px 30px rgba(154,136,206,.15),
+        inset 0 1px 0 white;
+    animation: planetBob 4.5s ease-in-out infinite;
 }
 
 .welcome-side small {
     display: block;
-    color: #D2C8F8;
+    color: #7E72A0;
     font-size: 9px;
     margin-bottom: 7px;
 }
 
 .welcome-side strong {
     display: block;
-    font: 700 23px 'Space Grotesk';
+    font: 700 25px 'Space Grotesk';
+    color: #51466F;
 }
 
 .welcome-side span {
     display: block;
-    color: #D2C8F8;
+    color: #7E72A0;
     font-size: 9px;
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
-/* SECTION HEADER */
+/* HEADINGS */
 .command-heading {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 12px;
-    margin-bottom: 13px;
+    margin-bottom: 14px;
 }
 
 .command-heading h2 {
-    font: 700 16px 'Space Grotesk', sans-serif;
+    font: 700 17px 'Space Grotesk', sans-serif;
     margin: 0;
-    color: #19152F;
+    color: #51466F;
 }
 
 .command-heading p {
     font-size: 10px;
-    color: #9993AD;
+    color: #9589B0;
     margin: 5px 0 0;
 }
 
 .heading-tag {
     font-size: 9px;
     font-weight: 700;
-    color: #7657F6;
-    background: #F0EBFF;
-    padding: 7px 11px;
+    color: #7A64B5;
+    background: linear-gradient(100deg,#E7DEFF,#FFE1F1);
+    border: 1px solid #F2E9FF;
+    padding: 8px 12px;
     border-radius: 20px;
     white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(185,163,229,.14);
 }
 
-/* KPI */
+/* KPI CARDS */
 .command-kpis {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
+    gap: 15px;
 }
 
 .command-kpi {
-    background: white;
-    border: 1px solid #EAE6F2;
-    border-radius: 16px;
-    padding: 19px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(224,213,250,.85);
+    border-radius: 22px;
+    padding: 21px;
     position: relative;
     overflow: hidden;
-    transition: .2s;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 9px 26px rgba(173,157,218,.11),inset 0 1px 0 white;
+    transition: transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+
+.command-kpi::after {
+    content: "✧";
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    font-size: 30px;
+    color: #D9C9F6;
+    opacity: .6;
 }
 
 .command-kpi:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 24px rgba(35,25,70,.07);
+    transform: translateY(-7px) scale(1.015);
+    border-color: #D4C2FF;
+    box-shadow: 0 17px 36px rgba(173,157,218,.22),0 0 0 4px rgba(255,255,255,.55);
 }
 
 .kpi-top {
@@ -228,29 +320,29 @@
 }
 
 .kpi-icon {
-    width: 39px;
-    height: 39px;
-    border-radius: 12px;
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
     display: grid;
     place-items: center;
-    font-size: 18px;
+    font-size: 20px;
 }
 
-.kpi-purple { background: #F0EBFF; color: #7657F6; }
-.kpi-mint { background: #E0F8F1; color: #239D80; }
-.kpi-blue { background: #E8F2FF; color: #477DCE; }
-.kpi-orange { background: #FFF2DE; color: #C18A32; }
+.kpi-purple { background: linear-gradient(135deg,#E8DFFF,#F7E8FF); color:#8B6DD2; }
+.kpi-mint { background: linear-gradient(135deg,#D9FFF1,#E8FFF9); color:#4AAE9A; }
+.kpi-blue { background: linear-gradient(135deg,#DDF3FF,#EAF7FF); color:#5C9DCE; }
+.kpi-orange { background: linear-gradient(135deg,#FFE8D7,#FFF4E8); color:#C98B68; }
 
 .kpi-caption {
     font-size: 9px;
-    color: #A09AAF;
+    color: #9B8DB8;
     font-weight: 700;
     letter-spacing: .5px;
 }
 
 .command-kpi small {
     display: block;
-    color: #858198;
+    color: #9589B0;
     font-size: 10px;
     margin-top: 17px;
 }
@@ -259,7 +351,7 @@
     display: block;
     font: 700 27px 'Space Grotesk';
     margin-top: 4px;
-    color: #19152F;
+    color: #51466F;
 }
 
 .command-kpi .kpi-foot {
@@ -268,19 +360,27 @@
     margin-top: 5px;
 }
 
-/* MAIN GRID */
+/* MONITORING PANELS */
 .command-main-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr);
-    gap: 15px;
+    gap: 16px;
     align-items: stretch;
 }
 
 .command-panel {
-    background: white;
-    border: 1px solid #EAE6F2;
-    border-radius: 17px;
-    padding: 20px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(224,213,250,.85);
+    border-radius: 23px;
+    padding: 22px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 9px 26px rgba(173,157,218,.11),inset 0 1px 0 white;
+    transition: transform .28s ease,box-shadow .28s ease;
+}
+
+.command-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(173,157,218,.18);
 }
 
 .panel-title {
@@ -288,23 +388,23 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    margin-bottom: 19px;
+    margin-bottom: 20px;
 }
 
 .panel-title h3 {
     font: 700 14px 'Space Grotesk';
     margin: 0;
+    color: #51466F;
 }
 
 .panel-title p {
     font-size: 10px;
-    color: #9993AD;
+    color: #9589B0;
     margin: 5px 0 0;
 }
 
-/* OPERATION STATUS */
 .status-block {
-    margin-bottom: 21px;
+    margin-bottom: 22px;
 }
 
 .status-block:last-child {
@@ -321,57 +421,57 @@
 
 .status-block-header strong {
     font-size: 11px;
-    color: #37304E;
+    color: #5C507A;
 }
 
 .status-block-header span {
     font-size: 10px;
-    color: #8F899F;
+    color: #9589B0;
 }
 
 .status-track {
     display: flex;
     width: 100%;
-    height: 9px;
+    height: 11px;
     overflow: hidden;
     border-radius: 20px;
     background: #F1EEF6;
     gap: 2px;
+    box-shadow: inset 0 1px 3px rgba(120,100,160,.08);
 }
 
 .status-segment {
     height: 100%;
     min-width: 0;
-    transition: .3s;
+    transition: width .6s ease;
 }
 
-.segment-orange { background: #E5A43E; }
-.segment-blue { background: #648CE0; }
-.segment-green { background: #35B994; }
-.segment-violet { background: #7657F6; }
+.segment-orange { background: linear-gradient(90deg,#FFD4A6,#FFC18B); }
+.segment-blue { background: linear-gradient(90deg,#B9E4FF,#94CFFF); }
+.segment-green { background: linear-gradient(90deg,#B9F3DD,#91E4C7); }
+.segment-violet { background: linear-gradient(90deg,#D4C5FF,#BCA7FF); }
 
 .status-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 12px;
+    margin-top: 13px;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #777187;
+    color: #82769E;
     font-size: 9px;
 }
 
 .legend-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
 }
 
-/* SIDE SUMMARY */
 .side-summary {
     display: grid;
     gap: 12px;
@@ -381,101 +481,121 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px;
-    background: #FAF9FD;
-    border-radius: 12px;
+    padding: 13px;
+    background: linear-gradient(120deg,#FBF8FF,#FFF8FC);
+    border: 1px solid #F1E8FA;
+    border-radius: 15px;
 }
 
 .summary-icon {
-    width: 35px;
-    height: 35px;
+    width: 38px;
+    height: 38px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    font-size: 16px;
+    border-radius: 13px;
+    font-size: 17px;
     flex-shrink: 0;
+    background: linear-gradient(135deg,#E5DEFF,#FFE2F2);
+    color: #886EC7;
 }
 
 .summary-item strong {
     display: block;
-    font: 700 17px 'Space Grotesk';
+    font: 700 18px 'Space Grotesk';
+    color: #51466F;
 }
 
 .summary-item small {
     display: block;
     font-size: 9px;
-    color: #9691A6;
+    color: #9589B0;
     margin-top: 3px;
 }
 
-/* MODULE ACCESS */
+/* MODULE CARDS */
 .command-modules {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
 .command-module {
     display: flex;
     flex-direction: column;
-    background: white;
-    border: 1px solid #EAE6F2;
-    border-radius: 15px;
-    padding: 17px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(224,213,250,.85);
+    border-radius: 22px;
+    padding: 20px;
     text-decoration: none;
-    color: #19152F;
-    transition: .2s;
-    min-height: 145px;
+    color: #51466F;
+    min-height: 165px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 9px 26px rgba(173,157,218,.11),inset 0 1px 0 white;
+    transition: transform .28s ease,box-shadow .28s ease,border-color .28s ease;
 }
 
 .command-module:hover {
-    transform: translateY(-3px);
-    border-color: #B9A5FF;
-    box-shadow: 0 8px 20px rgba(48,34,91,.07);
+    transform: translateY(-7px) scale(1.015);
+    border-color: #D4C2FF;
+    box-shadow: 0 17px 36px rgba(173,157,218,.22),0 0 0 4px rgba(255,255,255,.55);
 }
 
 .module-icon {
-    width: 39px;
-    height: 39px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
-    border-radius: 12px;
-    background: #F0EBFF;
-    color: #7657F6;
-    font-size: 18px;
-    margin-bottom: 13px;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#E5DEFF,#FFE2F2);
+    color: #886EC7;
+    font-size: 20px;
+    margin-bottom: 14px;
+    transition: transform .25s ease;
 }
 
+.command-module:hover .module-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.command-module:nth-child(2) .module-icon { background:linear-gradient(135deg,#DDF3FF,#E5E4FF);color:#6A9BD1; }
+.command-module:nth-child(3) .module-icon { background:linear-gradient(135deg,#D9FFF1,#E5F8FF);color:#56A99B; }
+.command-module:nth-child(4) .module-icon { background:linear-gradient(135deg,#FFE0F1,#FFF0DF);color:#C77FA7; }
+.command-module:nth-child(5) .module-icon { background:linear-gradient(135deg,#FFE9D8,#FFF4E8);color:#C58C66; }
+.command-module:nth-child(6) .module-icon { background:linear-gradient(135deg,#E2DFFF,#DFF4FF);color:#8170C5; }
+
 .command-module strong {
-    font-size: 11px;
-    margin-bottom: 6px;
+    font-size: 12px;
+    margin-bottom: 7px;
+    color: #5C507A;
 }
 
 .command-module p {
-    color: #9993AD;
-    font-size: 9px;
-    line-height: 1.6;
+    color: #978BB0;
+    font-size: 10px;
+    line-height: 1.7;
     margin: 0;
 }
 
 .module-arrow {
     margin-top: auto;
-    padding-top: 12px;
-    font-size: 9px;
-    color: #7657F6;
+    padding-top: 13px;
+    font-size: 10px;
+    color: #8A70C9;
     font-weight: 700;
 }
 
-/* ACTIVITY TABLE */
+/* RECENT ACTIVITY TABLE */
 .command-activity {
-    background: white;
-    border: 1px solid #EAE6F2;
-    border-radius: 17px;
+    background: rgba(255,255,255,.86);
+    border: 1px solid rgba(224,213,250,.85);
+    border-radius: 23px;
     overflow: hidden;
+    box-shadow: 0 9px 26px rgba(173,157,218,.11);
+    backdrop-filter: blur(12px);
 }
 
 .activity-top {
-    padding: 19px 20px;
+    padding: 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -484,22 +604,28 @@
 }
 
 .activity-top h3 {
-    font: 700 14px 'Space Grotesk';
+    font: 700 15px 'Space Grotesk';
     margin: 0;
+    color: #51466F;
 }
 
 .activity-top p {
-    color: #9993AD;
+    color: #9589B0;
     font-size: 10px;
     margin: 5px 0 0;
 }
 
 .activity-link {
     text-decoration: none;
-    color: #7657F6;
+    color: #8A70C9;
     font-size: 10px;
     font-weight: 700;
     white-space: nowrap;
+    transition: transform .2s ease;
+}
+
+.activity-link:hover {
+    transform: translateX(4px);
 }
 
 .activity-table-wrap {
@@ -513,19 +639,27 @@
 }
 
 .command-table th {
-    background: #FAF9FD;
-    color: #9993AD;
+    background: linear-gradient(90deg,#F6F0FF,#FFF2F9);
+    color: #9587B0;
     font-size: 9px;
     text-align: left;
-    padding: 13px 17px;
+    padding: 15px 17px;
     font-weight: 700;
 }
 
 .command-table td {
     border-bottom: 1px solid #F1EEF6;
-    padding: 14px 17px;
-    color: #57516B;
+    padding: 15px 17px;
+    color: #6B6088;
     font-size: 10px;
+}
+
+.command-table tbody tr {
+    transition: background .2s ease;
+}
+
+.command-table tbody tr:hover {
+    background: #FFF8FD;
 }
 
 .command-table tr:last-child td {
@@ -533,26 +667,46 @@
 }
 
 .table-code {
-    color: #7657F6;
+    color: #8A70C9;
     font-weight: 700;
 }
 
 .table-status {
     display: inline-block;
-    padding: 5px 9px;
+    padding: 6px 10px;
     border-radius: 20px;
     font-size: 9px;
     font-weight: 700;
 }
 
-.status-menunggu { background: #FFF2DE; color: #B77D20; }
-.status-diproses { background: #E8F2FF; color: #477DCE; }
-.status-selesai { background: #E0F8F1; color: #239D80; }
+.status-menunggu { background: #FFF0DA; color: #BE8A43; }
+.status-diproses { background: #E4F3FF; color: #5A91C5; }
+.status-selesai { background: #DFF9EF; color: #4B9F89; }
 
 .table-empty {
     padding: 30px !important;
     text-align: center;
     color: #9993AD !important;
+}
+
+/* ANIMATIONS */
+@keyframes galaxyTwinkle {
+    from { opacity: .35; transform: translateY(0); }
+    to { opacity: .8; transform: translateY(5px); }
+}
+
+@keyframes orbitSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes welcomeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes planetBob {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
 }
 
 /* RESPONSIVE */
@@ -570,19 +724,40 @@
     .command-main-grid {
         grid-template-columns: 1fr;
     }
-}
 
-@media(max-width: 550px) {
     .command-welcome {
-        padding: 23px;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .welcome-side {
-        display: none;
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media(max-width: 550px) {
+    .admin-command {
+        padding: 3px;
+        gap: 20px;
+    }
+
+    .command-welcome {
+        padding: 24px;
+    }
+
+    .command-welcome::after {
+        font-size: 82px;
+        right: 8px;
+    }
+
+    .welcome-label {
+        font-size: 9px;
+        letter-spacing: 1px;
     }
 
     .welcome-content h1 {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .command-kpis {
@@ -602,8 +777,35 @@
         gap: 9px;
     }
 
+    .command-module {
+        padding: 14px;
+        min-height: 155px;
+    }
+
     .command-heading {
         align-items: flex-start;
+    }
+
+    .activity-top {
+        padding: 16px;
+    }
+}
+
+/* REDUCE MOTION FOR ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .admin-command::before,
+    .admin-command::after,
+    .command-welcome,
+    .welcome-side,
+    .command-welcome::before,
+    .command-welcome::after {
+        animation: none !important;
+    }
+
+    .command-kpi,
+    .command-panel,
+    .command-module {
+        transition: none !important;
     }
 }
 </style>
@@ -614,7 +816,7 @@
     <section class="command-welcome">
         <div class="welcome-content">
             <div class="welcome-label">
-                <span>✦</span> SIPEKA ADMIN COMMAND CENTER
+                <span></span> SIPEKA ADMIN 
             </div>
 
             <h1>Selamat datang, {{ auth()->user()->name }}!</h1>
@@ -643,7 +845,7 @@
                 <h2>Ringkasan Operasional</h2>
                 <p>Gambaran umum aktivitas pengelolaan sampah.</p>
             </div>
-            <span class="heading-tag">DATA SISTEM</span>
+            <span class="heading-tag">DATA SISTEM </span>
         </div>
 
         <div class="command-kpis">
@@ -691,25 +893,7 @@
         </div>
     </section>
 
-    {{-- MONITORING --}}
-    <section>
-        <div class="command-heading">
-            <div>
-                <h2>Monitoring Aktivitas</h2>
-                <p>Pantau perkembangan proses penanganan dan pengangkutan.</p>
-            </div>
-        </div>
-
-        <div class="command-main-grid">
-
-            <div class="command-panel">
-                <div class="panel-title">
-                    <div>
-                        <h3>Status Operasional</h3>
-                        <p>Distribusi status berdasarkan data yang tercatat.</p>
-                    </div>
-                </div>
-
+    
                 {{-- STATUS SAMPAH --}}
                 <div class="status-block">
                     <div class="status-block-header">
@@ -775,48 +959,16 @@
                 </div>
             </div>
 
-            {{-- RINGKASAN SAMPING --}}
-            <div class="command-panel">
-                <div class="panel-title">
-                    <div>
-                        <h3>Informasi Sistem</h3>
-                        <p>Ringkasan sumber daya dan aktivitas.</p>
-                    </div>
-                </div>
+           
 
-                <div class="side-summary">
+                   
 
-                    <div class="summary-item">
-                        <div class="summary-icon kpi-purple">♙</div>
-                        <div>
-                            <strong>{{ number_format($totalPengguna) }}</strong>
-                            <small>Total akun pengguna</small>
-                        </div>
-                    </div>
-
-                    <div class="summary-item">
-                        <div class="summary-icon kpi-blue">♟</div>
-                        <div>
-                            <strong>{{ number_format($totalPetugas) }}</strong>
-                            <small>Petugas operasional</small>
-                        </div>
-                    </div>
-
-                    <div class="summary-item">
-                        <div class="summary-icon kpi-mint">♻</div>
-                        <div>
-                            <strong>{{ number_format($transportWeight, 2, ',', '.') }} kg</strong>
-                            <small>Total berat pengangkutan tercatat</small>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div style="margin-top:17px;padding:13px;background:#F4F0FF;border-radius:12px;">
-                    <strong style="font-size:10px;color:#7657F6;">✦ Informasi Administrator</strong>
-                    <p style="font-size:9px;line-height:1.7;color:#777187;margin:7px 0 0;">
+                <div style="margin-top:17px;padding:15px;background:linear-gradient(120deg,#F4F0FF,#FFF0F8);border:1px solid #EDE3FF;border-radius:15px;">
+                    <strong style="font-size:11px;color:#886EC7;">✦ Pesan Administrator</strong>
+                    <p style="font-size:10px;line-height:1.8;color:#82769E;margin:7px 0 0;">
                         Gunakan pusat kendali ini untuk memantau pencatatan,
                         pengangkutan, serta perkembangan operasional SIPEKA.
+                        Setiap langkah kecil membantu bumi menjadi lebih baik 🌎
                     </p>
                 </div>
             </div>
@@ -824,91 +976,9 @@
         </div>
     </section>
 
-    {{-- AKSES MODUL PENGELOLAAN --}}
-    <section>
-        <div class="command-heading">
-            <div>
-                <h2>Akses Modul Pengelolaan</h2>
-                <p>Pilih modul untuk mengelola aktivitas operasional SIPEKA.</p>
-            </div>
-        </div>
-
-        <div class="command-modules">
-
-            <a href="{{ route('admin.waste.index') }}" class="command-module">
-                <div class="module-icon">♻</div>
-                <strong>Data Sampah</strong>
-                <p>Kelola pencatatan, jenis, berat, dan status sampah.</p>
-                <span class="module-arrow">Buka Modul →</span>
-            </a>
-
-            <a href="{{ route('admin.transport.index') }}" class="command-module">
-                <div class="module-icon">▰</div>
-                <strong>Pengangkutan</strong>
-                <p>Atur jadwal, kendaraan, sopir, dan petugas.</p>
-                <span class="module-arrow">Buka Modul →</span>
-            </a>
-
-            <a href="{{ route('admin.pemilahan.index') }}" class="command-module">
-                <div class="module-icon">⟳</div>
-                <strong>Pemilahan Sampah</strong>
-                <p>Kelola dan pantau aktivitas pemilahan sampah.</p>
-                <span class="module-arrow">Buka Modul →</span>
-            </a>
-
-            <a href="{{ route('admin.daur-ulang.index') }}" class="command-module">
-                <div class="module-icon">♻</div>
-                <strong>Daur Ulang</strong>
-                <p>Kelola dan pantau hasil pengolahan sampah.</p>
-                <span class="module-arrow">Buka Modul →</span>
-            </a>
-
-            <a href="{{ route('admin.laporan') }}" class="command-module">
-                <div class="module-icon">▤</div>
-                <strong>Laporan Operasional</strong>
-                <p>Lihat rekapitulasi dan hasil kegiatan operasional.</p>
-                <span class="module-arrow">Buka Modul →</span>
-            </a>
-
-            {{-- VERIFIKASI CALON PETUGAS --}}
-            <a href="{{ route('admin.applicants.index') }}" class="command-module">
-                <div class="module-icon" style="position:relative;">
-                    ♙
-
-                    @if($pendingApplicants > 0)
-                        <span style="
-                            position:absolute;
-                            top:-7px;
-                            right:-7px;
-                            min-width:19px;
-                            height:19px;
-                            padding:0 5px;
-                            background:#E45D70;
-                            color:white;
-                            border-radius:20px;
-                            display:grid;
-                            place-items:center;
-                            font-size:9px;
-                            font-weight:800;
-                        ">
-                            {{ $pendingApplicants > 99 ? '99+' : $pendingApplicants }}
-                        </span>
-                    @endif
-                </div>
-
-                <strong>Verifikasi Petugas</strong>
-
-                <p>
-                    Periksa data calon Petugas dan kelola persetujuan pendaftaran.
-                </p>
-
-                <span class="module-arrow">
-                    {{ $pendingApplicants }} Pendaftaran Menunggu →
-                </span>
-            </a>
-
-        </div>
-    </section>
+    
+          
+                
 
     {{-- AKTIVITAS TERBARU --}}
     <section class="command-activity">
@@ -920,7 +990,7 @@
             </div>
 
             <a href="{{ route('admin.waste.index') }}" class="activity-link">
-                Lihat Semua →
+                Lihat Semua 
             </a>
         </div>
 

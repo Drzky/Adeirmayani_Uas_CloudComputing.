@@ -18,13 +18,16 @@ return Application::configure(basePath: dirname(__DIR__))
 
     ->withMiddleware(function (Middleware $middleware): void {
 
-        // ALIAS MIDDLEWARE
-        $middleware->alias([
-            'role' => RoleMiddleware::class,
-            'petugas.approved' => EnsurePetugasApproved::class,
-        ]);
+    // TRUST RAILWAY PROXY
+    $middleware->trustProxies(at: '*');
 
-    })
+    // ALIAS MIDDLEWARE
+    $middleware->alias([
+        'role' => RoleMiddleware::class,
+        'petugas.approved' => EnsurePetugasApproved::class,
+    ]);
+
+})
 
     ->withExceptions(function (Exceptions $exceptions): void {
 
